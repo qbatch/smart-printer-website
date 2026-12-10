@@ -1,0 +1,109 @@
+---
+import Brand from './Brand.astro';
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import { nav, href, appStoreUrl } from '../data/site';
+
+interface Props { path: string }
+const { path } = Astro.props;
+const cta = appStoreUrl
+  ? { label: 'Download App', url: appStoreUrl }
+  : { label: 'Explore the app', url: href('#features') };
+---
+
+<header class="header">
+  <div class="wrap bar">
+    <Brand />
+    <nav class="desktop" aria-label="Main">
+      {nav.map((item) => (
+        <a href={href(item.path)} aria-current={item.path === path ? 'page' : undefined}>{item.label}</a>
+      ))}
+      <Button href={cta.url} size="small">{cta.label}</Button>
+    </nav>
+
+    {/* The native popover opens, closes and handles Escape without any script. */}
+    <button class="toggle" type="button" popovertarget="menu" aria-label="Menu">
+      <Icon name="menu" />
+    </button>
+    <div id="menu" class="menu" popover>
+      <nav aria-label="Main">
+        {nav.map((item) => (
+          <a href={href(item.path)} aria-current={item.path === path ? 'page' : undefined}>{item.label}</a>
+        ))}
+      </nav>
+      <Button href={cta.url}>{cta.label}</Button>
+    </div>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    backdrop-filter: saturate(1.4) blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .bar { display: flex; align-items: center; justify-content: space-between; min-height: 68px; }
+  .desktop { display: flex; align-items: center; gap: 8px; }
+  .desktop > a:not(.button) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: var(--radius-s);
+    color: var(--text-muted);
+    font-size: 0.96rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .desktop > a:not(.button):hover { color: var(--text); background: var(--bg-tint); }
+  .desktop > a[aria-current='page']:not(.button) { color: var(--brand); }
+  .desktop :global(.button) { margin-left: 8px; }
+
+  .toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-s);
+    background: var(--card);
+    color: var(--text);
+    cursor: pointer;
+  }
+  .menu:popover-open {
+    position: fixed;
+    inset: 76px 12px auto 12px;
+    width: auto;
+    margin: 0;
+    display: grid;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--card);
+    color: var(--text);
+    box-shadow: var(--shadow-l);
+  }
+  .menu::backdrop { background: rgb(14 16 32 / 0.35); }
+  .menu nav { display: grid; }
+  .menu nav a {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 12px;
+    border-radius: var(--radius-s);
+    color: var(--text);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .menu nav a[aria-current='page'] { background: var(--brand-soft); color: var(--brand); }
+
+  @media (max-width: 760px) {
+    .desktop { display: none; }
+    .toggle { display: grid; }
+  }
+</style>

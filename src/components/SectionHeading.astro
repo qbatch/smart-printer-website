@@ -1,0 +1,23 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  id?: string;
+  centered?: boolean;
+}
+const { eyebrow, title, id, centered = false } = Astro.props;
+---
+
+<div class:list={['heading', { centered }]}>
+  {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+  <h2 id={id}>{title}</h2>
+  <div class="lead"><slot /></div>
+</div>
+
+<style>
+  .heading { max-width: 640px; margin-bottom: clamp(32px, 5vw, 56px); }
+  .centered { margin-inline: auto; text-align: center; }
+  .eyebrow { margin: 0 0 10px; color: var(--brand); font-size: 0.9rem; font-weight: 650; }
+  h2 { margin-bottom: 14px; }
+  .lead :global(p:last-child) { margin-bottom: 0; }
+</style>

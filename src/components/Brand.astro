@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import icon from '../assets/app-icon.png';
+import { site, href } from '../data/site';
+---
+
+<a class="brand" href={href()}>
+  <Image src={icon} alt="" width={32} height={32} densities={[1, 2, 3]} />
+  <span>{site.name}</span>
+</a>
+
+<style>
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    color: var(--text);
+    font: 700 1.15rem var(--font-display);
+    text-decoration: none;
+  }
+  .brand :global(img) { border-radius: 8px; }
+</style>

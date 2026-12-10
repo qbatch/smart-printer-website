@@ -1,0 +1,23 @@
+---
+interface Props { title: string }
+const { title } = Astro.props;
+---
+
+<header class="page-header">
+  <div class="wrap">
+    <span class="inks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <h1>{title}</h1>
+    <div class="lead"><slot /></div>
+  </div>
+</header>
+
+<style>
+  .page-header {
+    padding-block: clamp(48px, 7vw, 88px) clamp(36px, 5vw, 56px);
+    background: linear-gradient(180deg, var(--bg-tint), var(--bg));
+  }
+  .inks { margin-bottom: 20px; }
+  h1 { font-size: clamp(2.2rem, 1.6rem + 2.6vw, 3.25rem); margin-bottom: 16px; }
+  .lead { max-width: 660px; }
+  .lead :global(p:last-child) { margin-bottom: 0; }
+</style>

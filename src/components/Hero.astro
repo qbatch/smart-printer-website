@@ -1,0 +1,113 @@
+---
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import PhoneFrame from './PhoneFrame.astro';
+import { appStoreUrl, href, site } from '../data/site';
+import documentScreen from '../assets/screens/document.png';
+import printScreen from '../assets/screens/print.png';
+---
+
+<section class="hero">
+  <div class="wrap grid">
+    <div class="copy">
+      <p class="platform"><Icon name="device" size={18} /> {site.platform}</p>
+      <h1>See the page <em>before</em> you print it.</h1>
+      <p class="lead">
+        PrintStudio prepares your documents, photos, scans, labels and barcodes, shows the page as it
+        will be sent, checks it for problems and hands it to your printer.
+      </p>
+      <div class="actions">
+        {appStoreUrl && <Button href={appStoreUrl}>Download on the App Store</Button>}
+        <Button href={href('#features')} variant={appStoreUrl ? 'secondary' : 'primary'}>Explore features</Button>
+        <Button href={href('#how-it-works')} variant="secondary">How it works</Button>
+      </div>
+      <ul class="facts">
+        <li>No accounts</li>
+        <li>No analytics or tracking</li>
+        <li>Documents prepared on your device</li>
+      </ul>
+    </div>
+
+    <div class="visual">
+      <div class="proof" aria-hidden="true">
+        <span class="mark tl"></span><span class="mark tr"></span><span class="mark bl"></span><span class="mark br"></span>
+        <span class="inks"><i></i><i></i><i></i><i></i></span>
+      </div>
+      <div class="back">
+        <PhoneFrame src={printScreen} eager sizes="(max-width: 760px) 46vw, 260px"
+          alt="The print screen showing three page previews, A4 portrait, three sheets of paper, with AirPrint selected." />
+      </div>
+      <div class="front">
+        <PhoneFrame src={documentScreen} eager sizes="(max-width: 760px) 52vw, 290px"
+          alt="A document in PrintStudio: a preview of a sample test page above a large Print button." />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    overflow: hidden;
+    padding-block: clamp(40px, 7vw, 96px) 0;
+    background:
+      radial-gradient(70% 60% at 80% 30%, var(--brand-soft), transparent 70%),
+      linear-gradient(180deg, var(--bg-tint), var(--bg));
+  }
+  .grid { display: grid; grid-template-columns: 1.05fr 0.95fr; align-items: center; gap: 48px; }
+  .copy { padding-bottom: clamp(40px, 6vw, 88px); }
+  .platform {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+  h1 { margin-bottom: 20px; }
+  em { color: var(--brand); font-style: normal; }
+  .lead { max-width: 540px; margin-bottom: 28px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    margin: 28px 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+  }
+  .facts li::before { content: '✓'; margin-right: 8px; color: var(--brand); font-weight: 700; }
+
+  /* Both phones share one cell, so their own height sets the height of the picture. */
+  .visual { position: relative; display: grid; align-self: end; padding-bottom: clamp(32px, 5vw, 64px); }
+  .front, .back { position: relative; grid-area: 1 / 1; align-self: start; }
+  .front { width: 56%; max-width: 290px; margin: 24px 0 0 6%; z-index: 2; }
+  .back { width: 50%; max-width: 260px; margin-top: 92px; justify-self: end; }
+
+  /* A sheet with crop marks behind the phones. */
+  .proof { position: absolute; inset: 6% 2% 14% -2%; border: 1px dashed var(--border); }
+  .mark { position: absolute; width: 22px; height: 22px; border: 0 solid var(--text-muted); opacity: 0.5; }
+  .tl { left: -26px; top: -26px; border-width: 0 1px 1px 0; }
+  .tr { right: -26px; top: -26px; border-width: 0 0 1px 1px; }
+  .bl { left: -26px; bottom: -26px; border-width: 1px 1px 0 0; }
+  .br { right: -26px; bottom: -26px; border-width: 1px 0 0 1px; }
+  .proof .inks { position: absolute; right: 12px; top: 12px; }
+
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: 1fr; gap: 8px; }
+    .copy { padding-bottom: 8px; }
+    .visual { width: 100%; max-width: 480px; margin-inline: auto; }
+    .front { margin-left: 2%; }
+    .back { margin-top: 72px; }
+  }
+  @media (max-width: 480px) {
+    .actions :global(.button) { width: 100%; }
+    .facts { flex-direction: column; }
+  }
+</style>

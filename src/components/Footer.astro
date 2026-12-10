@@ -1,0 +1,48 @@
+---
+import Brand from './Brand.astro';
+import { nav, href, site } from '../data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="wrap top">
+    <div class="about">
+      <Brand />
+      <p>{site.tagline}</p>
+      <span class="inks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    </div>
+    <nav aria-label="Footer">
+      {nav.map((item) => <a href={href(item.path)}>{item.label}</a>)}
+    </nav>
+  </div>
+  <div class="wrap legal">
+    <p>© {year} {site.name}. All rights reserved.</p>
+    <p>AirPrint, iPhone and iPad are trademarks of Apple Inc. Other product names belong to their owners.</p>
+  </div>
+</footer>
+
+<style>
+  .footer { border-top: 1px solid var(--border); background: var(--bg-tint); padding-block: 48px 28px; }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px; }
+  .about { max-width: 360px; }
+  .about p { margin: 8px 0 16px; color: var(--text-muted); font-size: 0.96rem; }
+  nav { display: flex; flex-direction: column; }
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--text);
+    text-decoration: none;
+  }
+  nav a:hover { color: var(--brand); text-decoration: underline; }
+  .legal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 24px;
+    margin-top: 32px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+  .legal p { margin: 0; }
+</style>

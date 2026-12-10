@@ -1,0 +1,228 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { site } from '../data/site';
+
+// Describes PrintStudio 1.0.0 as built. Check it against the app whenever the app's data
+// handling changes, and have the placeholders and wording reviewed before publication.
+const toc = [
+  ['introduction', 'Introduction'],
+  ['information', 'Information we collect'],
+  ['use', 'How information is used'],
+  ['storage', 'Data storage and security'],
+  ['cookies', 'Cookies and tracking technologies'],
+  ['third-parties', 'Third-party services'],
+  ['sharing', 'Data sharing'],
+  ['retention', 'Data retention'],
+  ['rights', 'Your choices and privacy rights'],
+  ['children', 'Children’s privacy'],
+  ['transfers', 'International data transfers'],
+  ['changes', 'Changes to this policy'],
+  ['contact', 'Contact information'],
+] as const;
+---
+
+<MainLayout
+  title="Privacy Policy | PrintStudio"
+  description="How PrintStudio handles your documents and data: no accounts, analytics or tracking, files kept on your device, and what happens when you print or share."
+  path="privacy-policy"
+>
+  <PageHeader title="Privacy Policy">
+    <p>Last updated: <time datetime={site.privacyUpdated.iso}>{site.privacyUpdated.text}</time></p>
+  </PageHeader>
+
+  <div class="wrap layout">
+    <aside class="toc">
+      <nav aria-labelledby="toc-title">
+        <h2 id="toc-title">Contents</h2>
+        <ol>
+          {toc.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}
+        </ol>
+      </nav>
+    </aside>
+
+    <article class="policy">
+      <p class="draft">
+        <strong>Draft for review.</strong> Items in [square brackets] have not been supplied yet. The
+        app’s owner and qualified legal counsel must review this policy before it is relied on.
+      </p>
+
+      <h2 id="introduction">1. Introduction</h2>
+      <p>
+        This policy explains how the PrintStudio app for iPhone and iPad (“PrintStudio”, “the app”) and
+        this website handle information. PrintStudio is provided by [Company Legal Name] (“we”, “us”).
+        It describes version 1.0.0 of the app.
+      </p>
+      <p>
+        In short: PrintStudio has no accounts, includes no advertising or analytics, and keeps your
+        documents on your device. Information leaves your device when you print, share or send
+        something.
+      </p>
+
+      <h2 id="information">2. Information we collect</h2>
+      <p>The app does not send your documents or other information about you to us. We run no server for it.</p>
+
+      <h3>Personal information</h3>
+      <p>
+        We do not ask for your name, email address, phone number or payment details in the app. Your
+        documents, photos and typed text may contain personal information. The app processes them on
+        your device to preview and print them.
+      </p>
+
+      <h3>Information the app keeps on your device</h3>
+      <ul>
+        <li>Documents you import, scan or create, including the searchable text added to new scans.</li>
+        <li>Editing data for notes, collages, labels and barcodes, including text you typed and copies of the photos used (without their location or camera information).</li>
+        <li>Print history, such as document and printer names, dates, print settings, results and the printer’s network address for a job.</li>
+        <li>Saved printers: names, network addresses, Bluetooth identifiers, queue names, printer email addresses and fax service domains.</li>
+        <li>Your settings and print presets.</li>
+      </ul>
+      <p>
+        A Wi-Fi password you enter for a QR code is not written to the editing data. The generated code,
+        and so the saved file, does contain it. Fax numbers are typed for each send and are not saved.
+      </p>
+
+      <h3>Automatically collected information</h3>
+      <p>
+        This version of the app collects and sends no analytics and no crash reports, and does no
+        tracking. Apple may separately collect information about your use of your device and the App
+        Store under Apple’s own privacy policy and your device settings.
+      </p>
+
+      <h3>Permissions the app may ask for</h3>
+      <ul>
+        <li><strong>Local network:</strong> to find printers and connect to the ones you choose.</li>
+        <li><strong>Bluetooth:</strong> to find Bluetooth printers and print to the ones you choose.</li>
+        <li><strong>Camera:</strong> only to scan a document.</li>
+        <li><strong>Face ID:</strong> only for app lock, if you turn it on. The app never receives your biometric data.</li>
+      </ul>
+      <p>Photos are chosen with Apple’s photo picker, which gives the app only what you select.</p>
+
+      <h2 id="use">3. How information is used</h2>
+      <p>
+        Information on your device is used to provide the app’s functions: showing previews, preparing
+        and sending prints, keeping your document library and history, and remembering your printers and
+        settings. We do not use it for advertising or profiling.
+      </p>
+
+      <h2 id="storage">4. Data storage and security</h2>
+      <ul>
+        <li>The app’s documents are stored on your device and excluded from iCloud backup.</li>
+        <li>Optional app lock hides the app’s content until you authenticate. It does not add encryption of its own.</li>
+        <li>Unlocked content from a password-protected PDF is not written to storage.</li>
+        <li>With IPPS, the app does not bypass certificate checks.</li>
+        <li><strong>Not everything is encrypted in transit.</strong> Plain IPP, Raw 9100 and LPD send files over your local network without encryption, so others on that network may be able to read them. The app cannot confirm that a Bluetooth printer link is encrypted.</li>
+      </ul>
+      <p>No method of storage or transmission is completely secure.</p>
+
+      <h2 id="cookies">5. Cookies and tracking technologies</h2>
+      <p>The app uses no cookies, advertising identifiers or tracking technologies.</p>
+      <p>
+        This website is made of static pages. It sets no cookies and loads no analytics, advertising or
+        third-party scripts. It is designed to be hosted on GitHub Pages; GitHub states that it logs
+        visitors’ IP addresses for security purposes, under the
+        <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer">GitHub General Privacy Statement</a>.
+      </p>
+
+      <h2 id="third-parties">6. Third-party services</h2>
+      <ul>
+        <li><strong>Apple:</strong> AirPrint, Mail, the Share Sheet and the App Store rating prompt are provided by Apple and covered by Apple’s privacy policy.</li>
+        <li><strong>Brother Print SDK:</strong> the app includes Brother’s software to find and print to Brother printers. The SDK’s privacy manifest declares no data collection and no tracking.</li>
+        <li><strong>Your own services:</strong> your email provider, email-to-print address, email-to-fax service and any cloud storage app you open files from have their own privacy policies.</li>
+      </ul>
+      <p>The app does not sign in to cloud storage services or ask for their passwords.</p>
+
+      <h2 id="sharing">7. Data sharing</h2>
+      <p>We do not sell your information or share it for advertising. Your content goes elsewhere only when you act:</p>
+      <ul>
+        <li><strong>Printing:</strong> the page is sent to the printer or print server you choose, which may keep a copy.</li>
+        <li><strong>Email printing and fax:</strong> a PDF is attached to a message in Apple Mail and sent from your account. Mail, your email provider, the printer or fax service and the recipient may keep copies. A fax number is part of the address.</li>
+        <li><strong>Sharing and exporting:</strong> files go to the app or location you pick.</li>
+      </ul>
+      <p>Jobs sent by LPD are labelled with the generic name PrintStudio, not your name, device name or document name.</p>
+
+      <h2 id="retention">8. Data retention</h2>
+      <ul>
+        <li>Documents stay until you delete them or delete the app. The app does not remove them on its own.</li>
+        <li>Print history is kept forever by default. You can choose one year, 90, 30 or 7 days, or delete it. Some entries, such as jobs still in progress, are kept until resolved.</li>
+        <li>Files shared into the app that are still waiting to be imported are removed after 7 days.</li>
+        <li>Copies held by printers, email providers or other services follow their own rules.</li>
+        <li>If you contact us, we keep your message for [Data Retention Period].</li>
+      </ul>
+
+      <h2 id="rights">9. Your choices and privacy rights</h2>
+      <p>
+        You can view, export and delete the app’s data on your device, including through Settings, then
+        Storage and data. You can withdraw permissions in your device’s Settings app. Depending on where
+        you live, you may have legal rights to access, correct or delete personal information held about
+        you, or to complain to a data protection authority. To make a request, use the contact details
+        below.
+      </p>
+
+      <h2 id="children">10. Children’s privacy</h2>
+      <p>
+        PrintStudio is intended for [Intended Audience and Minimum Age]. The app has no accounts and does
+        not send us information from any user, including children.
+      </p>
+
+      <h2 id="transfers">11. International data transfers</h2>
+      <p>
+        The app does not transfer your data to us in any country. Email, fax or website hosting providers
+        may process data in countries other than yours, under their own policies.
+      </p>
+
+      <h2 id="changes">12. Changes to this policy</h2>
+      <p>
+        We will update this page and the date at the top when the app’s data practices or this policy
+        change.
+      </p>
+
+      <h2 id="contact">13. Contact information</h2>
+      <p>
+        [Company Legal Name]<br />
+        [Postal Address]<br />
+        [Contact Email]
+      </p>
+    </article>
+  </div>
+</MainLayout>
+
+<style>
+  .layout {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(32px, 6vw, 80px);
+    padding-block: 24px var(--section);
+  }
+  .toc { position: sticky; top: 92px; max-height: calc(100vh - 110px); overflow: auto; }
+  .toc h2 { margin-bottom: 8px; font-size: 1rem; letter-spacing: 0; }
+  .toc ol { margin: 0; padding: 0; list-style: none; border-left: 2px solid var(--border); }
+  .toc a {
+    display: block;
+    padding: 6px 14px;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+  .toc a:hover { color: var(--brand); }
+
+  .policy { max-width: 70ch; }
+  .policy h2 { margin: 48px 0 14px; font-size: clamp(1.4rem, 1.25rem + 0.7vw, 1.7rem); }
+  .policy h3 { margin: 28px 0 8px; }
+  .policy li { margin-bottom: 8px; }
+  .draft {
+    padding: 16px 20px;
+    border: 1px solid var(--warn-border);
+    border-radius: 14px;
+    background: var(--warn-bg);
+    font-size: 0.97rem;
+  }
+
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; gap: 28px; }
+    .toc { position: static; max-height: none; padding: 20px; border: 1px solid var(--border); border-radius: var(--radius); }
+    .toc a { display: flex; align-items: center; min-height: 44px; }
+  }
+</style>
