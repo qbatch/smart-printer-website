@@ -10,7 +10,7 @@ Needs Node 22.12 or later.
 
 ```bash
 npm install
-npm run dev       # http://localhost:4321/smart-printer-website/
+npm run dev       # http://localhost:4321/
 npm run build     # static output in dist/
 npm run preview   # serve dist/ (stop it with: npx astro preview stop)
 ```
@@ -18,14 +18,13 @@ npm run preview   # serve dist/ (stop it with: npx astro preview stop)
 ## Deploying
 
 `.github/workflows` builds and publishes to GitHub Pages on every push to `main`
-(repository Settings > Pages > Source must be "GitHub Actions"). The default address is
-`https://qbatch.github.io/smart-printer-website/`. For a custom domain:
+(repository Settings > Pages > Source must be "GitHub Actions"). The address is
+`https://outfold.lixul.com/`, set as the custom domain in the same settings page. To build for
+another address:
 
 ```bash
-SITE_URL=https://example.com BASE_PATH=/ npm run build
+SITE_URL=https://example.com BASE_PATH=/some-path npm run build
 ```
-
-Set the same two variables in the workflow, or change the defaults in `astro.config.mjs`.
 
 ## Before publishing
 
