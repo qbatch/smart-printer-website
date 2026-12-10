@@ -1,0 +1,248 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import FeatureCard from '../components/FeatureCard.astro';
+import FAQ from '../components/FAQ.astro';
+import CTA from '../components/CTA.astro';
+import { href } from '../data/site';
+
+const inApp = [
+  { icon: 'check', title: 'Printer Doctor', text: 'Checks the network, finding the printer and its reported status, only when you ask. Open it from the Printers tab under Help, from Settings, or beside a print that needs troubleshooting.' },
+  { icon: 'wifi', title: 'Set Up a Printer', text: 'On the Printers tab under Help: general steps for getting a printer onto Wi-Fi, then a network search.' },
+  { icon: 'globe', title: 'Cloud Storage guide', text: 'From Cloud Storage on Home explains how to open files from services such as Dropbox, OneDrive or Google Drive.' },
+  { icon: 'lock', title: 'Privacy notices', text: 'Settings, then Privacy and legal notices, says what each printing method does with your files.' },
+] as const;
+
+const troubleshooting = [
+  {
+    q: 'The app cannot find my printer',
+    a: [
+      'Check that the printer is on and connected to the same Wi-Fi network as your device, not a guest network.',
+      'On your device, open the Settings app, then Privacy & Security, then Local Network, and make sure Outfold is switched on.',
+      'In Outfold, open Printers and tap Search the Network. If you know the printer’s address, use Add by Address instead.',
+      'Printer Doctor can run these checks and show which one fails.',
+    ],
+  },
+  {
+    q: 'My print shows as Unknown',
+    a: [
+      'The send was interrupted after data may already have reached the printer, so Outfold cannot tell whether it will print.',
+      'Look at the printer and its queue before you try again. Outfold never resends an Unknown job on its own, which avoids an unwanted second copy.',
+    ],
+  },
+  {
+    q: 'The Print button on the review is greyed out',
+    a: [
+      'Something needs your attention first. A warning has to be confirmed, and a blocking problem has to be fixed. The message beside the button says which, and Show takes you to it.',
+    ],
+  },
+  {
+    q: 'A copies, colour or two-sided option is refused',
+    a: [
+      'With direct printing, the printer has reported that it does not support that option. Outfold offers one alternative that you can accept, rather than changing it silently.',
+    ],
+  },
+  {
+    q: 'A file will not import',
+    a: [
+      'Outfold reads PDF, JPEG, PNG, HEIC, TIFF, BMP and plain text files. Export Office documents or web pages as PDF first.',
+      'A file also cannot be larger than 100 MB, longer than 250 pages or, for a picture, over 50 megapixels. The message on screen says which limit applies.',
+      'If the file is stored in the cloud, connect to the internet so it can be downloaded.',
+    ],
+  },
+  {
+    q: 'I cannot print a text file',
+    a: ['Open it and choose Edit Text, then Save as PDF. The new PDF can be printed and your text file is left as it was.'],
+  },
+  {
+    q: 'Scanning does not start',
+    a: ['Scanning needs the camera. Open the Settings app, find Outfold and allow Camera access, then try again.'],
+  },
+  {
+    q: 'Nothing is sent to my Brother printer',
+    a: ['Outfold reads the label size from the printer first. If the printer does not report one, nothing is sent. Check that a roll or cassette is loaded and the printer is ready.'],
+  },
+  {
+    q: 'A Bluetooth printer is not listed',
+    a: ['Check that Bluetooth is on, the printer is on and nearby, and Outfold is allowed to use Bluetooth in the Settings app. Not every Bluetooth printer is supported.'],
+  },
+];
+
+const documents = [
+  {
+    q: 'Which files can I add?',
+    a: ['PDF, JPEG, PNG, HEIC, TIFF, BMP and plain text, from Files or your photo library. You can also share a PDF, JPEG, PNG, HEIC or text file to Outfold from another app: tap Add, then open Outfold.'],
+  },
+  {
+    q: 'Does editing change my original file?',
+    a: ['No. Outfold works on its own copy. Saving replaces that copy only, never the file in Files or Photos.'],
+  },
+  {
+    q: 'How do I get a PDF out of the app?',
+    a: ['Open the document, tap the three-dot menu and choose Download as PDF, or use the Share button to share the stored file.'],
+  },
+  {
+    q: 'Can I print a password-protected PDF?',
+    a: ['Yes, after entering its password. Edits to a protected PDF apply to printing and export only and are not saved, and its unlocked content is not written to storage.'],
+  },
+  {
+    q: 'Can I search the text of a scan?',
+    a: ['A new scan gets hidden searchable text, read on your device. If a page cannot be read, it is saved without that text and you are told.'],
+  },
+];
+
+const printing = [
+  {
+    q: 'Do I need an AirPrint printer?',
+    a: ['No. AirPrint is one option. Outfold also offers direct IPP and IPPS, Brother label printers, Raw 9100, LPD, Bluetooth LE, and sending by email or fax through Apple Mail. What works depends on your printer.'],
+  },
+  {
+    q: 'Does Outfold set up my printer’s Wi-Fi?',
+    a: ['No. It gives general steps and then searches the network. It never asks for your Wi-Fi password to configure a printer.'],
+  },
+  {
+    q: 'Can I print several documents at once?',
+    a: ['Yes, with Batch Print: one queue to one printer, one job per item. Email, fax, Raw 9100, LPD, Bluetooth and Brother printing are not available in batches.'],
+  },
+  {
+    q: 'How does faxing work?',
+    a: ['You use your own email-to-fax service. Outfold opens a message in Apple Mail addressed to your fax number at that service. It does not provide a fax account, and it cannot tell whether the fax was delivered.'],
+  },
+  {
+    q: 'Why is there no “completed” status for my AirPrint job?',
+    a: ['Apple’s print screen does not tell the app whether a page was printed, so Outfold does not claim it was. Raw 9100, LPD and Bluetooth printers report no job status either.'],
+  },
+];
+
+const data = [
+  {
+    q: 'Where are my documents kept?',
+    a: ['On your device. They are not included in iCloud backup, and deleting the app deletes them. Use Share to keep a copy of anything important.'],
+  },
+  {
+    q: 'How do I delete my data?',
+    a: ['Delete single documents from Home. For more, open Settings, then Storage and data, then Delete data. You can also choose how long print history is kept.'],
+  },
+  {
+    q: 'Can I lock the app?',
+    a: ['Yes. Turn on App lock in Settings. It uses your device’s Face ID, Touch ID or passcode, so a device passcode is required. It covers the screen; it is not extra encryption of your files.'],
+  },
+  {
+    q: 'Can I change the language?',
+    a: ['Yes, in Settings under Language.'],
+  },
+];
+
+const sections = [
+  { id: 'start', label: 'Getting started' },
+  { id: 'in-app', label: 'Help in the app' },
+  { id: 'troubleshooting', label: 'Troubleshooting' },
+  { id: 'faq', label: 'Questions' },
+];
+---
+
+<MainLayout
+  title="Support and FAQ | Outfold"
+  description="Help for Outfold: getting started, finding and setting up printers, troubleshooting prints and imports, and answers to common questions."
+  path="support"
+>
+  <PageHeader title="How can we help?">
+    <p>Guides, fixes and answers for printing with Outfold. Many problems can also be checked inside the app.</p>
+  </PageHeader>
+
+  <nav class="wrap jump" aria-label="On this page">
+    {sections.map((s) => <a href={`#${s.id}`}>{s.label}</a>)}
+  </nav>
+
+  <section class="wrap block" id="start" aria-labelledby="start-title">
+    <SectionHeading id="start-title" title="Getting started" />
+    <ol class="guide">
+      <li><h3>Add something to print</h3><p>On Home, import from Files, import a photo or scan a page. To try the app first, tap <strong>Open Sample PDF</strong>.</p></li>
+      <li><h3>Check and adjust</h3><p>Open the document to see its preview. For changes, tap the three-dot menu and choose <strong>Edit</strong>, then <strong>Save</strong>.</p></li>
+      <li><h3>Print</h3><p>Tap <strong>Print</strong>, pick AirPrint or a saved printer, review the settings and warnings, and continue.</p></li>
+    </ol>
+    <h3>Helpful tips</h3>
+    <ul class="tips">
+      <li>The sample page has a 5-inch line: measure it on paper to check that the page printed at 100% scale.</li>
+      <li>Pinch any preview to zoom from 100% to 400%.</li>
+      <li>Save a preset for the copies, colour and two-sided settings you repeat.</li>
+      <li>Make a short test print before a large batch or a sheet of labels.</li>
+    </ul>
+  </section>
+
+  <section class="tint" id="in-app" aria-labelledby="in-app-title">
+    <div class="wrap block">
+      <SectionHeading id="in-app-title" title="Help inside the app">
+        <p>These are built into Outfold.</p>
+      </SectionHeading>
+      <ul class="cards">
+        {inApp.map((c) => <FeatureCard icon={c.icon} title={c.title}>{c.text}</FeatureCard>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap block narrow" id="troubleshooting" aria-labelledby="trouble-title">
+    <SectionHeading id="trouble-title" title="Troubleshooting" />
+    <FAQ items={troubleshooting} />
+  </section>
+
+  <section class="wrap block narrow" id="faq" aria-labelledby="faq-title">
+    <SectionHeading id="faq-title" title="Frequently asked questions" />
+    <h3 class="group">Documents</h3>
+    <FAQ items={documents} />
+    <h3 class="group">Printing</h3>
+    <FAQ items={printing} />
+    <h3 class="group">Privacy and data</h3>
+    <FAQ items={data} />
+  </section>
+
+  <CTA title="Your data, explained" primary={{ label: 'See what the app does', url: href('#features') }}>
+    Outfold has no accounts, and this version sends no analytics or crash reports.
+  </CTA>
+</MainLayout>
+
+<style>
+  .block { padding-block: clamp(48px, 7vw, 88px) 0; }
+  .narrow { max-width: calc(820px + 2 * var(--gutter)); }
+  .tint { margin-top: clamp(48px, 7vw, 88px); padding-bottom: clamp(48px, 7vw, 88px); background: var(--bg-tint); }
+
+  .jump { display: flex; flex-wrap: wrap; gap: 10px; }
+  .jump a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--text);
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .jump a:hover { border-color: var(--brand); }
+
+  .guide {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin: 0 0 40px;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+  .guide li { padding-top: 18px; border-top: 3px solid var(--brand); counter-increment: step; }
+  .guide h3::before { content: counter(step) '. '; color: var(--brand); }
+  .guide p { margin: 0; color: var(--text-muted); }
+  .tips { margin: 0; padding-left: 20px; color: var(--text-muted); }
+  .tips li { margin-bottom: 8px; }
+
+  .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; }
+  .group { margin: 32px 0 14px; }
+  .group:first-of-type { margin-top: 0; }
+
+  @media (max-width: 980px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 700px) { .guide { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .cards { grid-template-columns: 1fr; } }
+</style>

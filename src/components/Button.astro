@@ -1,0 +1,41 @@
+---
+interface Props {
+  href: string;
+  variant?: 'primary' | 'secondary' | 'inverse';
+  size?: 'medium' | 'small';
+}
+const { href, variant = 'primary', size = 'medium' } = Astro.props;
+---
+
+<a class:list={['button', variant, size]} href={href}><slot /></a>
+
+<style>
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 12px 22px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: center;
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .small { min-height: 44px; padding: 8px 16px; font-size: 0.95rem; }
+  /* White on these stays above 4.5:1 in both appearances. */
+  .primary {
+    background: linear-gradient(135deg, #5661dc, #4651cf);
+    color: #fff;
+    box-shadow: 0 8px 20px -8px rgb(70 81 207 / 0.7);
+  }
+  .secondary { background: var(--card); color: var(--text); border-color: var(--border); }
+  .secondary:hover { border-color: var(--brand); }
+  .inverse { background: #fff; color: #3a44b8; }
+  @media (prefers-reduced-motion: no-preference) {
+    .button:hover { transform: translateY(-1px); }
+  }
+</style>

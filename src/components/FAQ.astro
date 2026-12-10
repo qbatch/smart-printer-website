@@ -1,0 +1,42 @@
+---
+import Icon from './Icon.astro';
+interface Props {
+  items: { q: string; a: string[] }[];
+}
+const { items } = Astro.props;
+---
+
+<div class="faq">
+  {items.map(({ q, a }) => (
+    <details>
+      <summary><span>{q}</span><Icon name="chevron" size={20} /></summary>
+      <div class="answer">
+        {a.map((text) => <p>{text}</p>)}
+      </div>
+    </details>
+  ))}
+</div>
+
+<style>
+  .faq { display: grid; gap: 10px; }
+  details { border: 1px solid var(--border); border-radius: 14px; background: var(--card); }
+  details[open] { border-color: var(--brand); }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 56px;
+    padding: 14px 20px;
+    border-radius: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary :global(svg) { flex: none; color: var(--brand); transition: transform 0.2s ease; }
+  details[open] summary :global(svg) { transform: rotate(180deg); }
+  .answer { padding: 0 20px 18px; color: var(--text-muted); }
+  .answer p:last-child { margin-bottom: 0; }
+</style>
