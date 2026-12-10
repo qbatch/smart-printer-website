@@ -1,9 +1,9 @@
 /** The one place for names, links and values the owner still has to supply. */
 export const site = {
-  name: 'PrintStudio',
+  name: 'Outfold',
   tagline: 'Preview, prepare and print from iPhone and iPad.',
   description:
-    'PrintStudio is a printing app for iPhone and iPad. Import or create a document, preview the exact page, check it and send it to your printer.',
+    'Outfold is a printing app for iPhone and iPad. Import or create a document, preview the exact page, check it and send it to your printer.',
   platform: 'iPhone and iPad · iOS 17 or later',
   /** The digits of the App Store id. While null, no download button is shown anywhere. */
   appStoreId: null as string | null,

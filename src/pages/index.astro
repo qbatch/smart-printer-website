@@ -20,7 +20,7 @@ const features = [
   { icon: 'check', title: 'Checks before sending', text: 'Warnings for blank output, low resolution and narrow margins. Options your printer does not support are pointed out, not silently changed.' },
   { icon: 'batch', title: 'Batches and presets', text: 'Queue several documents for one printer and save the copies, colour and two-sided choices you use often.' },
   { icon: 'history', title: 'History and reprint', text: 'See what you printed and print it again. A document that has changed since it was printed says so.' },
-  { icon: 'lock', title: 'App lock', text: 'Optionally require Face ID, Touch ID or your passcode to open PrintStudio, using only the check built into your device.' },
+  { icon: 'lock', title: 'App lock', text: 'Optionally require Face ID, Touch ID or your passcode to open Outfold, using only the check built into your device.' },
 ] as const;
 
 const steps = [
@@ -41,7 +41,7 @@ const methods = [
 ---
 
 <MainLayout
-  title="PrintStudio: preview, prepare and print from iPhone and iPad"
+  title="Outfold: preview, prepare and print from iPhone and iPad"
   description={site.description}
   path=""
 >
@@ -61,7 +61,7 @@ const methods = [
   <section class="section tint" aria-labelledby="showcase-title">
     <div class="wrap">
       <SectionHeading id="showcase-title" eyebrow="Inside the app" title="Built around the page">
-        <p>Screens from PrintStudio on iPhone.</p>
+        <p>Screens from Outfold on iPhone.</p>
       </SectionHeading>
 
       <div class="row">
@@ -115,7 +115,7 @@ const methods = [
     <div class="wrap how">
       <div>
         <SectionHeading id="how-title" eyebrow="How it works" title="From file to paper in four steps">
-          <p>PrintStudio does not ask for an account. Open it and add something to print.</p>
+          <p>Outfold does not ask for an account. Open it and add something to print.</p>
         </SectionHeading>
         <ol class="steps">
           {steps.map((s) => (
@@ -127,7 +127,7 @@ const methods = [
         </ol>
       </div>
       <div class="shot">
-        <PhoneFrame src={homeScreen} alt="The PrintStudio home screen: Import from Files, Import a Photo, Scan Document, From Cloud Storage, Open Sample PDF and tiles to create new documents." />
+        <PhoneFrame src={homeScreen} alt="The Outfold home screen: Import from Files, Import a Photo, Scan Document, From Cloud Storage, Open Sample PDF and tiles to create new documents." />
       </div>
     </div>
   </section>
@@ -149,13 +149,13 @@ const methods = [
 
   <section class="section" aria-labelledby="why-title">
     <div class="wrap">
-      <SectionHeading id="why-title" eyebrow="Why PrintStudio" title="Careful where printing usually guesses">
+      <SectionHeading id="why-title" eyebrow="Why Outfold" title="Careful where printing usually guesses">
         <p>Wasted paper often starts with an app that assumed something. This one tells you instead.</p>
       </SectionHeading>
       <div class="why">
         <div>
           <h3>Nothing is swapped behind your back</h3>
-          <p>If your printer does not offer a paper size, colour mode or number of copies, PrintStudio does not substitute another one.</p>
+          <p>If your printer does not offer a paper size, colour mode or number of copies, Outfold does not substitute another one.</p>
         </div>
         <div>
           <h3>No accidental second copies</h3>

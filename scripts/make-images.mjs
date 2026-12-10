@@ -11,7 +11,7 @@ const rounded = await sharp(icon).resize(260, 260).composite([{ input: mask, ble
 const card = Buffer.from(`<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
   <rect width="1200" height="630" fill="#eef2fd"/>
   <g font-family="SF Pro Rounded, Helvetica, Arial, sans-serif" fill="#14162b">
-    <text x="440" y="290" font-size="92" font-weight="700" fill="#4651cf">PrintStudio</text>
+    <text x="440" y="290" font-size="92" font-weight="700" fill="#4651cf">Outfold</text>
     <text x="444" y="362" font-size="36">See the page before you print it.</text>
     <text x="444" y="414" font-size="28" fill="#555a75">For iPhone and iPad</text>
   </g>

@@ -19,16 +19,16 @@ const troubleshooting = [
     q: 'The app cannot find my printer',
     a: [
       'Check that the printer is on and connected to the same Wi-Fi network as your device, not a guest network.',
-      'On your device, open the Settings app, then Privacy & Security, then Local Network, and make sure PrintStudio is switched on.',
-      'In PrintStudio, open Printers and tap Search the Network. If you know the printer’s address, use Add by Address instead.',
+      'On your device, open the Settings app, then Privacy & Security, then Local Network, and make sure Outfold is switched on.',
+      'In Outfold, open Printers and tap Search the Network. If you know the printer’s address, use Add by Address instead.',
       'Printer Doctor can run these checks and show which one fails.',
     ],
   },
   {
     q: 'My print shows as Unknown',
     a: [
-      'The send was interrupted after data may already have reached the printer, so PrintStudio cannot tell whether it will print.',
-      'Look at the printer and its queue before you try again. PrintStudio never resends an Unknown job on its own, which avoids an unwanted second copy.',
+      'The send was interrupted after data may already have reached the printer, so Outfold cannot tell whether it will print.',
+      'Look at the printer and its queue before you try again. Outfold never resends an Unknown job on its own, which avoids an unwanted second copy.',
     ],
   },
   {
@@ -40,13 +40,13 @@ const troubleshooting = [
   {
     q: 'A copies, colour or two-sided option is refused',
     a: [
-      'With direct printing, the printer has reported that it does not support that option. PrintStudio offers one alternative that you can accept, rather than changing it silently.',
+      'With direct printing, the printer has reported that it does not support that option. Outfold offers one alternative that you can accept, rather than changing it silently.',
     ],
   },
   {
     q: 'A file will not import',
     a: [
-      'PrintStudio reads PDF, JPEG, PNG, HEIC, TIFF, BMP and plain text files. Export Office documents or web pages as PDF first.',
+      'Outfold reads PDF, JPEG, PNG, HEIC, TIFF, BMP and plain text files. Export Office documents or web pages as PDF first.',
       'A file also cannot be larger than 100 MB, longer than 250 pages or, for a picture, over 50 megapixels. The message on screen says which limit applies.',
       'If the file is stored in the cloud, connect to the internet so it can be downloaded.',
     ],
@@ -57,26 +57,26 @@ const troubleshooting = [
   },
   {
     q: 'Scanning does not start',
-    a: ['Scanning needs the camera. Open the Settings app, find PrintStudio and allow Camera access, then try again.'],
+    a: ['Scanning needs the camera. Open the Settings app, find Outfold and allow Camera access, then try again.'],
   },
   {
     q: 'Nothing is sent to my Brother printer',
-    a: ['PrintStudio reads the label size from the printer first. If the printer does not report one, nothing is sent. Check that a roll or cassette is loaded and the printer is ready.'],
+    a: ['Outfold reads the label size from the printer first. If the printer does not report one, nothing is sent. Check that a roll or cassette is loaded and the printer is ready.'],
   },
   {
     q: 'A Bluetooth printer is not listed',
-    a: ['Check that Bluetooth is on, the printer is on and nearby, and PrintStudio is allowed to use Bluetooth in the Settings app. Not every Bluetooth printer is supported.'],
+    a: ['Check that Bluetooth is on, the printer is on and nearby, and Outfold is allowed to use Bluetooth in the Settings app. Not every Bluetooth printer is supported.'],
   },
 ];
 
 const documents = [
   {
     q: 'Which files can I add?',
-    a: ['PDF, JPEG, PNG, HEIC, TIFF, BMP and plain text, from Files or your photo library. You can also share a PDF, JPEG, PNG, HEIC or text file to PrintStudio from another app: tap Add, then open PrintStudio.'],
+    a: ['PDF, JPEG, PNG, HEIC, TIFF, BMP and plain text, from Files or your photo library. You can also share a PDF, JPEG, PNG, HEIC or text file to Outfold from another app: tap Add, then open Outfold.'],
   },
   {
     q: 'Does editing change my original file?',
-    a: ['No. PrintStudio works on its own copy. Saving replaces that copy only, never the file in Files or Photos.'],
+    a: ['No. Outfold works on its own copy. Saving replaces that copy only, never the file in Files or Photos.'],
   },
   {
     q: 'How do I get a PDF out of the app?',
@@ -95,10 +95,10 @@ const documents = [
 const printing = [
   {
     q: 'Do I need an AirPrint printer?',
-    a: ['No. AirPrint is one option. PrintStudio also offers direct IPP and IPPS, Brother label printers, Raw 9100, LPD, Bluetooth LE, and sending by email or fax through Apple Mail. What works depends on your printer.'],
+    a: ['No. AirPrint is one option. Outfold also offers direct IPP and IPPS, Brother label printers, Raw 9100, LPD, Bluetooth LE, and sending by email or fax through Apple Mail. What works depends on your printer.'],
   },
   {
-    q: 'Does PrintStudio set up my printer’s Wi-Fi?',
+    q: 'Does Outfold set up my printer’s Wi-Fi?',
     a: ['No. It gives general steps and then searches the network. It never asks for your Wi-Fi password to configure a printer.'],
   },
   {
@@ -107,11 +107,11 @@ const printing = [
   },
   {
     q: 'How does faxing work?',
-    a: ['You use your own email-to-fax service. PrintStudio opens a message in Apple Mail addressed to your fax number at that service. It does not provide a fax account, and it cannot tell whether the fax was delivered.'],
+    a: ['You use your own email-to-fax service. Outfold opens a message in Apple Mail addressed to your fax number at that service. It does not provide a fax account, and it cannot tell whether the fax was delivered.'],
   },
   {
     q: 'Why is there no “completed” status for my AirPrint job?',
-    a: ['Apple’s print screen does not tell the app whether a page was printed, so PrintStudio does not claim it was. Raw 9100, LPD and Bluetooth printers report no job status either.'],
+    a: ['Apple’s print screen does not tell the app whether a page was printed, so Outfold does not claim it was. Raw 9100, LPD and Bluetooth printers report no job status either.'],
   },
 ];
 
@@ -143,12 +143,12 @@ const sections = [
 ---
 
 <MainLayout
-  title="Support and FAQ | PrintStudio"
-  description="Help for PrintStudio: getting started, finding and setting up printers, troubleshooting prints and imports, and answers to common questions."
+  title="Support and FAQ | Outfold"
+  description="Help for Outfold: getting started, finding and setting up printers, troubleshooting prints and imports, and answers to common questions."
   path="support"
 >
   <PageHeader title="How can we help?">
-    <p>Guides, fixes and answers for printing with PrintStudio. Many problems can also be checked inside the app.</p>
+    <p>Guides, fixes and answers for printing with Outfold. Many problems can also be checked inside the app.</p>
   </PageHeader>
 
   <nav class="wrap jump" aria-label="On this page">
@@ -174,7 +174,7 @@ const sections = [
   <section class="tint" id="in-app" aria-labelledby="in-app-title">
     <div class="wrap block">
       <SectionHeading id="in-app-title" title="Help inside the app">
-        <p>These are built into PrintStudio.</p>
+        <p>These are built into Outfold.</p>
       </SectionHeading>
       <ul class="cards">
         {inApp.map((c) => <FeatureCard icon={c.icon} title={c.title}>{c.text}</FeatureCard>)}
@@ -198,7 +198,7 @@ const sections = [
   </section>
 
   <CTA title="Your data, explained" primary={{ label: 'See what the app does', url: href('#features') }}>
-    PrintStudio has no accounts, and this version sends no analytics or crash reports.
+    Outfold has no accounts, and this version sends no analytics or crash reports.
   </CTA>
 </MainLayout>
 

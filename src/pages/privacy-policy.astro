@@ -3,8 +3,8 @@ import MainLayout from '../layouts/MainLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { site } from '../data/site';
 
-// Describes PrintStudio 1.0.0 as built. Check it against the app whenever the app's data
-// handling changes, and have the placeholders and wording reviewed before publication.
+// Describes Outfold 1.0.0 as built. Check it against the app whenever the app's data
+// handling changes.
 const toc = [
   ['introduction', 'Introduction'],
   ['information', 'Information we collect'],
@@ -18,13 +18,12 @@ const toc = [
   ['children', 'Children’s privacy'],
   ['transfers', 'International data transfers'],
   ['changes', 'Changes to this policy'],
-  ['contact', 'Contact information'],
 ] as const;
 ---
 
 <MainLayout
-  title="Privacy Policy | PrintStudio"
-  description="How PrintStudio handles your documents and data: no accounts, analytics or tracking, files kept on your device, and what happens when you print or share."
+  title="Privacy Policy | Outfold"
+  description="How Outfold handles your documents and data: no accounts, analytics or tracking, files kept on your device, and what happens when you print or share."
   path="privacy-policy"
 >
   <PageHeader title="Privacy Policy">
@@ -42,19 +41,14 @@ const toc = [
     </aside>
 
     <article class="policy">
-      <p class="draft">
-        <strong>Draft for review.</strong> Items in [square brackets] have not been supplied yet. The
-        app’s owner and qualified legal counsel must review this policy before it is relied on.
-      </p>
-
       <h2 id="introduction">1. Introduction</h2>
       <p>
-        This policy explains how the PrintStudio app for iPhone and iPad (“PrintStudio”, “the app”) and
-        this website handle information. PrintStudio is provided by [Company Legal Name] (“we”, “us”).
+        This policy explains how the Outfold app for iPhone and iPad (“Outfold”, “the app”) and
+        this website handle information. “We” and “us” mean the provider of Outfold.
         It describes version 1.0.0 of the app.
       </p>
       <p>
-        In short: PrintStudio has no accounts, includes no advertising or analytics, and keeps your
+        In short: Outfold has no accounts, includes no advertising or analytics, and keeps your
         documents on your device. Information leaves your device when you print, share or send
         something.
       </p>
@@ -139,7 +133,7 @@ const toc = [
         <li><strong>Email printing and fax:</strong> a PDF is attached to a message in Apple Mail and sent from your account. Mail, your email provider, the printer or fax service and the recipient may keep copies. A fax number is part of the address.</li>
         <li><strong>Sharing and exporting:</strong> files go to the app or location you pick.</li>
       </ul>
-      <p>Jobs sent by LPD are labelled with the generic name PrintStudio, not your name, device name or document name.</p>
+      <p>Jobs sent by LPD are labelled with the generic name Outfold, not your name, device name or document name.</p>
 
       <h2 id="retention">8. Data retention</h2>
       <ul>
@@ -147,7 +141,6 @@ const toc = [
         <li>Print history is kept forever by default. You can choose one year, 90, 30 or 7 days, or delete it. Some entries, such as jobs still in progress, are kept until resolved.</li>
         <li>Files shared into the app that are still waiting to be imported are removed after 7 days.</li>
         <li>Copies held by printers, email providers or other services follow their own rules.</li>
-        <li>If you contact us, we keep your message for [Data Retention Period].</li>
       </ul>
 
       <h2 id="rights">9. Your choices and privacy rights</h2>
@@ -155,13 +148,12 @@ const toc = [
         You can view, export and delete the app’s data on your device, including through Settings, then
         Storage and data. You can withdraw permissions in your device’s Settings app. Depending on where
         you live, you may have legal rights to access, correct or delete personal information held about
-        you, or to complain to a data protection authority. To make a request, use the contact details
-        below.
+        you, or to complain to a data protection authority.
       </p>
 
       <h2 id="children">10. Children’s privacy</h2>
       <p>
-        PrintStudio is intended for [Intended Audience and Minimum Age]. The app has no accounts and does
+        The app has no accounts and does
         not send us information from any user, including children.
       </p>
 
@@ -175,13 +167,6 @@ const toc = [
       <p>
         We will update this page and the date at the top when the app’s data practices or this policy
         change.
-      </p>
-
-      <h2 id="contact">13. Contact information</h2>
-      <p>
-        [Company Legal Name]<br />
-        [Postal Address]<br />
-        [Contact Email]
       </p>
     </article>
   </div>
@@ -212,13 +197,6 @@ const toc = [
   .policy h2 { margin: 48px 0 14px; font-size: clamp(1.4rem, 1.25rem + 0.7vw, 1.7rem); }
   .policy h3 { margin: 28px 0 8px; }
   .policy li { margin-bottom: 8px; }
-  .draft {
-    padding: 16px 20px;
-    border: 1px solid var(--warn-border);
-    border-radius: 14px;
-    background: var(--warn-bg);
-    font-size: 0.97rem;
-  }
 
   @media (max-width: 860px) {
     .layout { grid-template-columns: 1fr; gap: 28px; }

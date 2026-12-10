@@ -1,6 +1,6 @@
-# PrintStudio website
+# Outfold website
 
-Static [Astro](https://astro.build) site for PrintStudio, the printing app for iPhone and iPad. Three pages:
+Static [Astro](https://astro.build) site for Outfold, the printing app for iPhone and iPad. Three pages:
 Home (`/`), Support (`/support`) and Privacy Policy (`/privacy-policy`). No backend, client-side
 JavaScript, cookies or analytics.
 
@@ -29,11 +29,6 @@ Set the same two variables in the workflow, or change the defaults in `astro.con
 
 ## Before publishing
 
-- [ ] Fill the placeholders in `src/pages/privacy-policy.astro`: `[Company Legal Name]`,
-      `[Postal Address]`, `[Contact Email]`, `[Data Retention Period]`,
-      `[Intended Audience and Minimum Age]`.
-- [ ] Have the privacy policy reviewed by the app's owner and legal counsel, then remove the
-      "Draft for review" notice and set `privacyUpdated` in `src/data/site.ts`.
 - [ ] Remove any printing method on the Home and Support pages that will not ship, or has not
       worked on real hardware.
 - [ ] Once the app is on the App Store, set `appStoreId` in `src/data/site.ts`. The download
