@@ -21,7 +21,7 @@ const cta = appStoreUrl
       <Button href={cta.url} size="small">{cta.label}</Button>
     </nav>
 
-    {/* The native popover opens, closes and handles Escape without any script. */}
+    {/* The native popover opens, closes and handles Escape. The script below also closes it on link clicks. */}
     <button class="toggle" type="button" popovertarget="menu" aria-label="Menu">
       <Icon name="menu" />
     </button>
@@ -35,6 +35,14 @@ const cta = appStoreUrl
     </div>
   </div>
 </header>
+
+<script>
+  // A link to a section of the current page loads nothing new, so the menu would stay open.
+  const menu = document.getElementById('menu');
+  menu?.addEventListener('click', (event) => {
+    if ((event.target as Element).closest('a')) menu.hidePopover();
+  });
+</script>
 
 <style>
   .header {
