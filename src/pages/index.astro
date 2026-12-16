@@ -4,44 +4,49 @@ import Hero from '../components/Hero.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import FeatureCard from '../components/FeatureCard.astro';
 import PhoneFrame from '../components/PhoneFrame.astro';
+import MacFrame from '../components/MacFrame.astro';
+import TabletFrame from '../components/TabletFrame.astro';
 import CTA from '../components/CTA.astro';
 import { href, site } from '../data/site';
 import homeScreen from '../assets/screens/home.png';
 import editScreen from '../assets/screens/edit.png';
 import printScreen from '../assets/screens/print.png';
 import barcodeScreen from '../assets/screens/barcode.png';
+import ipadScreen from '../assets/screens/ipad.png';
+import macHomeScreen from '../assets/screens/mac-home.png';
+import macEditorScreen from '../assets/screens/mac-barcode.png';
 
 const features = [
-  { icon: 'add', title: 'Bring in almost anything', text: 'Import PDFs, photos and text files from Files or your library, share them from another app, or scan paper with the camera.' },
+  { icon: 'add', title: 'Bring in almost anything', text: 'Import PDFs, photos and text files, or Word, Excel, RTF and HTML files, which become PDFs. Share files in from other apps, or scan paper with an iPhone or iPad.' },
   { icon: 'eye', title: 'One honest preview', text: 'Preview, export and printing all use the same prepared PDF, so the page you approve is the page that is sent.' },
-  { icon: 'edit', title: 'Edit the pages', text: 'Rotate, reorder, crop, remove or add pages and switch single pages to grayscale, with Undo. Your file in Files or Photos is not touched.' },
+  { icon: 'edit', title: 'Edit the pages', text: 'Rotate, reorder, crop, remove or add pages and switch single pages to grayscale, with Undo and Redo. The original in Files or Photos is not touched.' },
   { icon: 'page', title: 'Set up the page', text: 'Choose paper, size, margins, pages per sheet, page numbers and watermarks. Save keeps the setup with the document.' },
   { icon: 'create', title: 'Make what you need', text: 'Write notes, build photo collages, design labels and generate QR codes and barcodes that are read back before they are saved.' },
-  { icon: 'check', title: 'Checks before sending', text: 'Warnings for blank output, low resolution and narrow margins. Options your printer does not support are pointed out, not silently changed.' },
-  { icon: 'batch', title: 'Batches and presets', text: 'Queue several documents for one printer and save the copies, colour and two-sided choices you use often.' },
+  { icon: 'check', title: 'Checks before sending', text: 'A page that cannot be prepared is not sent. If a network printer reports that it does not support your copies, colour or two-sided choice, Outfold says so instead of changing it.' },
+  { icon: 'batch', title: 'Batches and presets', text: 'Queue several documents for one printer. With AirPrint they go as a single job. For saved printers, keep the copies, colour and two-sided choices you use often as presets.' },
   { icon: 'history', title: 'History and reprint', text: 'See what you printed and print it again. A document that has changed since it was printed says so.' },
-  { icon: 'lock', title: 'App lock', text: 'Optionally require Face ID, Touch ID or your passcode to open Outfold, using only the check built into your device.' },
+  { icon: 'lock', title: 'App lock', text: 'Optionally require Face ID, Touch ID or your passcode to open Outfold, or Touch ID or your password on a Mac, using the check built into your device.' },
 ] as const;
 
 const steps = [
-  { title: 'Add or create', text: 'Import a file or photo, scan a page, or make a note, collage, label or barcode. A sample PDF is included to try.' },
-  { title: 'Check the preview', text: 'Pinch to zoom in. Open Edit if a page needs rotating, cropping or a different paper size.' },
-  { title: 'Choose a printer', text: 'Use AirPrint, or find a printer on your network and save it in the Printers tab.' },
-  { title: 'Print', text: 'Review the settings and any warnings, then send. Nothing is sent until you tap.' },
+  { title: 'Add or create', text: 'Import a file or photo, scan a page with an iPhone or iPad, or make a note, collage, label or barcode. A sample PDF is included to try.' },
+  { title: 'Check the preview', text: 'Look over the pages as they will be prepared. Open Edit if one needs rotating, cropping or a different paper size.' },
+  { title: 'Choose how to print', text: 'Press Print and pick AirPrint or one of your saved printers. You can find and save network printers in Printers.' },
+  { title: 'Print', text: 'AirPrint opens Apple’s print screen, and a saved printer opens its own. Adjust the settings there and confirm. Choosing a printer sends nothing.' },
 ];
 
 const methods = [
   { icon: 'printer', title: 'AirPrint', text: 'Apple’s own print screen, for AirPrint printers.' },
   { icon: 'wifi', title: 'Direct IPP and IPPS', text: 'Prints to network printers and shows the status and ink levels they report.' },
-  { icon: 'tag', title: 'Brother label printers', text: 'QL, TD, RJ and PT models through Brother’s Print SDK.' },
+  { icon: 'tag', title: 'Brother label printers', text: 'QL, TD, RJ and PT models over Wi-Fi, through Brother’s Print SDK. On iPhone and iPad only.' },
   { icon: 'cable', title: 'Raw 9100 and LPD', text: 'For network printers and print servers that take a plain connection.' },
-  { icon: 'bluetooth', title: 'Bluetooth', text: 'Bluetooth LE printers, sent one picture per page.' },
-  { icon: 'mail', title: 'Email and fax', text: 'Send through Apple Mail to a printer’s address or your email-to-fax service.' },
+  { icon: 'mail', title: 'Email', text: 'Sends a PDF through Apple Mail to a printer that has its own email address.' },
+  { icon: 'page', title: 'Fax by email', text: 'Sends a PDF through Apple Mail to the email-to-fax service you already use.' },
 ] as const;
 ---
 
 <MainLayout
-  title="Outfold: preview, prepare and print from iPhone and iPad"
+  title="Outfold: preview, prepare and print from iPhone, iPad and Mac"
   description={site.description}
   path=""
 >
@@ -71,26 +76,26 @@ const methods = [
           <ul class="ticks">
             <li>Rotate, crop, reorder and delete pages</li>
             <li>Grayscale page by page</li>
-            <li>Undo, Redo and Restore Original Pages</li>
+            <li>Undo and Redo, then one Save for all of it</li>
           </ul>
         </div>
         <div class="shot">
-          <PhoneFrame src={editScreen} alt="The Edit screen: three page thumbnails with delete buttons and an Add tile, a large page preview, and tools to rotate, move, crop and grayscale." />
+          <PhoneFrame src={editScreen} alt="The Edit screen on iPhone: a strip of three pages with an Add tile, the first page large and switched to grayscale, and tools to rotate, crop and change the paper." />
         </div>
       </div>
 
       <div class="row flip">
         <div class="text">
-          <h3>Know what will come out</h3>
-          <p>Before anything is sent you see the printed sides, the paper size, the number of sheets and the printer, along with anything that needs your attention.</p>
+          <h3>One button to print</h3>
+          <p>Every document has the same Print button. It opens one short list: AirPrint first, then the printers you have saved. If something would stop the print, Outfold tells you what.</p>
           <ul class="ticks">
-            <li>The same review for AirPrint and saved printers</li>
-            <li>Warnings you confirm yourself</li>
+            <li>AirPrint goes straight to Apple’s print screen</li>
+            <li>Saved printers of every kind, with search</li>
             <li>Only the status your printer actually reports</li>
           </ul>
         </div>
         <div class="shot">
-          <PhoneFrame src={printScreen} alt="The Print screen listing 3 printed sides, A4 portrait, 3 sheets of paper, the printer picker set to AirPrint, and a note to review warnings first." />
+          <PhoneFrame src={printScreen} alt="The Print sheet on iPhone: a search field, AirPrint, and a Saved printers section with an Add a Printer button." />
         </div>
       </div>
 
@@ -99,19 +104,52 @@ const methods = [
           <h3>Create codes and labels that scan</h3>
           <p>Type what the code should hold and watch it appear on the page. If a code is too small or does not fit, the app says so instead of shrinking it.</p>
           <ul class="ticks">
-            <li>QR codes and barcodes</li>
+            <li>QR codes and Code 128 barcodes</li>
             <li>Labels with text, pictures and codes</li>
             <li>Collages of 2 to 9 photos</li>
           </ul>
         </div>
         <div class="shot">
-          <PhoneFrame src={barcodeScreen} alt="The New Barcode screen with a live preview of a QR code on an A4 page and the text it holds." />
+          <PhoneFrame src={barcodeScreen} alt="The barcode editor on iPhone: a preview of a QR code on the page, the text it holds, and a message that the code fits." />
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="how-it-works" aria-labelledby="how-title">
+  <section class="section" id="mac-and-ipad" aria-labelledby="mac-title">
+    <div class="wrap">
+      <SectionHeading id="mac-title" eyebrow="Mac and iPad" title="At home on a bigger screen" centered>
+        <p>Outfold for Mac has the same documents-first design, laid out for a window, a pointer and a keyboard.</p>
+      </SectionHeading>
+
+      <div class="windows">
+        <MacFrame src={macHomeScreen} alt="Outfold on a Mac: a sidebar with Home, Printers, History and Settings, beside options to import a document, create one or start a batch print." />
+        <MacFrame src={macEditorScreen} alt="The barcode editor filling the Outfold window on a Mac, with a QR code preview, the text it holds and a Save button." />
+      </div>
+
+      <dl class="points">
+        <div><dt>Sidebar</dt><dd>Home, Printers, History and Settings stay one click away.</dd></div>
+        <div><dt>Menu bar</dt><dd>Start a note, import a file or open Settings from the menus at the top of the screen.</dd></div>
+        <div><dt>Keyboard shortcuts</dt><dd><kbd>⌘N</kbd> for a new note, <kbd>⌘O</kbd> to import, <kbd>⌘1</kbd> to <kbd>⌘3</kbd> for Home, Printers and History, <kbd>⌘,</kbd> for Settings.</dd></div>
+        <div><dt>Window-filling editors</dt><dd>Notes, collages, labels, barcodes and Batch Print open across the whole window.</dd></div>
+      </dl>
+
+      <p class="small">
+        Scan Document and Brother label printers are on iPhone and iPad only.{' '}
+        <a href={href('support#mac')}>See what is different on a Mac</a>.
+      </p>
+
+      <div class="row ipad">
+        <div class="text">
+          <h3>And room to work on iPad</h3>
+          <p>In a wide window on iPadOS 18 or later, the tabs become a sidebar and the page preview takes the rest of the screen.</p>
+        </div>
+        <TabletFrame src={ipadScreen} alt="Outfold on an iPad in landscape: the sidebar on the left and a sample PDF previewed above the Print button on the right." />
+      </div>
+    </div>
+  </section>
+
+  <section class="section tint" id="how-it-works" aria-labelledby="how-title">
     <div class="wrap how">
       <div>
         <SectionHeading id="how-title" eyebrow="How it works" title="From file to paper in four steps">
@@ -127,12 +165,12 @@ const methods = [
         </ol>
       </div>
       <div class="shot">
-        <PhoneFrame src={homeScreen} alt="The Outfold home screen: Import from Files, Import a Photo, Scan Document, From Cloud Storage, Open Sample PDF and tiles to create new documents." />
+        <PhoneFrame src={homeScreen} alt="The Outfold home screen on iPhone: Import from Files, Import a Photo, Scan Document, From Cloud Storage and Open Sample PDF, with tiles to create a note or a barcode." />
       </div>
     </div>
   </section>
 
-  <section class="section tint" id="printers" aria-labelledby="printers-title">
+  <section class="section" id="printers" aria-labelledby="printers-title">
     <div class="wrap">
       <SectionHeading id="printers-title" eyebrow="Printing methods" title="Several ways to reach a printer" centered>
         <p>AirPrint is listed first, followed by the printers you have saved.</p>
@@ -147,7 +185,7 @@ const methods = [
     </div>
   </section>
 
-  <section class="section" aria-labelledby="why-title">
+  <section class="section tint" aria-labelledby="why-title">
     <div class="wrap">
       <SectionHeading id="why-title" eyebrow="Why Outfold" title="Careful where printing usually guesses">
         <p>Wasted paper often starts with an app that assumed something. This one tells you instead.</p>
@@ -200,6 +238,19 @@ const methods = [
   .ticks li { position: relative; padding: 11px 0 11px 28px; border-top: 1px solid var(--border); }
   .ticks li::before { content: '✓'; position: absolute; left: 2px; color: var(--brand); font-weight: 700; }
 
+  .windows { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 36px); }
+  .points {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0 24px;
+    margin: clamp(32px, 5vw, 48px) 0 0;
+  }
+  .points > div { padding-block: 18px; border-top: 1px solid var(--border); }
+  .points dt { margin-bottom: 6px; font-weight: 650; }
+  .points dd { margin: 0; color: var(--text-muted); font-size: 0.96rem; line-height: 1.6; }
+  .points kbd { font: inherit; color: var(--text); white-space: nowrap; }
+  .row.ipad { grid-template-columns: 0.7fr 1.3fr; margin-top: clamp(48px, 7vw, 88px); }
+
   .how { display: grid; grid-template-columns: 1.2fr 0.8fr; align-items: center; gap: clamp(32px, 7vw, 96px); }
   .steps { margin: 0; padding: 0; list-style: none; counter-reset: step; }
   .steps li { position: relative; padding: 0 0 28px 60px; counter-increment: step; }
@@ -236,14 +287,16 @@ const methods = [
   .why p { margin: 0; color: var(--text-muted); }
 
   @media (max-width: 960px) {
+    .points { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 760px) {
-    .row, .how, .why { grid-template-columns: 1fr; }
+    .row, .row.ipad, .how, .why, .windows { grid-template-columns: 1fr; }
     .flip .text { order: 0; }
     .shot { max-width: min(260px, 72vw); }
   }
   @media (max-width: 600px) {
-    .cards { grid-template-columns: 1fr; gap: 12px; }
+    .cards, .points { grid-template-columns: 1fr; }
+    .cards { gap: 12px; }
   }
 </style>

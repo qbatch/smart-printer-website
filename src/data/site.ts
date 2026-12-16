@@ -1,13 +1,13 @@
 /** The one place for names, links and values the owner still has to supply. */
 export const site = {
   name: 'Outfold',
-  tagline: 'Preview, prepare and print from iPhone and iPad.',
+  tagline: 'Preview, prepare and print from iPhone, iPad and Mac.',
   description:
-    'Outfold is a printing app for iPhone and iPad. Import or create a document, preview the exact page, check it and send it to your printer.',
-  platform: 'iPhone and iPad · iOS 17 or later',
+    'Outfold is a printing app for iPhone, iPad and Mac. Import or create a document, preview the exact page, check it and send it to your printer.',
+  platform: 'iPhone and iPad with iOS 17 or later · Mac with macOS 14 or later',
   /** The digits of the App Store id. While null, no download button is shown anywhere. */
   appStoreId: null as string | null,
-  privacyUpdated: { iso: '2026-12-10', text: '10 December 2026' },
+  privacyUpdated: { iso: '2026-12-16', text: '16 December 2026' },
 } as const;
 
 export const appStoreUrl = site.appStoreId ? `https://apps.apple.com/app/id${site.appStoreId}` : null;

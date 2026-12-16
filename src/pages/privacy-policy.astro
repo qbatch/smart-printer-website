@@ -43,7 +43,7 @@ const toc = [
     <article class="policy">
       <h2 id="introduction">1. Introduction</h2>
       <p>
-        This policy explains how the Outfold app for iPhone and iPad (“Outfold”, “the app”) and
+        This policy explains how the Outfold app for iPhone, iPad and Mac (“Outfold”, “the app”) and
         this website handle information. “We” and “us” mean the provider of Outfold.
         It describes version 1.0.0 of the app.
       </p>
@@ -87,8 +87,8 @@ const toc = [
       <ul>
         <li><strong>Local network:</strong> to find printers and connect to the ones you choose.</li>
         <li><strong>Bluetooth:</strong> to find Bluetooth printers and print to the ones you choose.</li>
-        <li><strong>Camera:</strong> only to scan a document.</li>
-        <li><strong>Face ID:</strong> only for app lock, if you turn it on. The app never receives your biometric data.</li>
+        <li><strong>Camera:</strong> only to scan a document, on iPhone and iPad. The Mac app does not use the camera.</li>
+        <li><strong>Face ID or Touch ID:</strong> only for app lock, if you turn it on. On a Mac, app lock uses Touch ID or your Mac password. The check is done by your device, and the app never receives your biometric data or your password.</li>
       </ul>
       <p>Photos are chosen with Apple’s photo picker, which gives the app only what you select.</p>
 
@@ -101,7 +101,7 @@ const toc = [
 
       <h2 id="storage">4. Data storage and security</h2>
       <ul>
-        <li>The app’s documents are stored on your device and excluded from iCloud backup.</li>
+        <li>The app’s documents are stored on your device. They are excluded from iCloud backup on iPhone and iPad, and from Time Machine backups on a Mac.</li>
         <li>Optional app lock hides the app’s content until you authenticate. It does not add encryption of its own.</li>
         <li>Unlocked content from a password-protected PDF is not written to storage.</li>
         <li>With IPPS, the app does not bypass certificate checks.</li>
@@ -121,7 +121,7 @@ const toc = [
       <h2 id="third-parties">6. Third-party services</h2>
       <ul>
         <li><strong>Apple:</strong> AirPrint, Mail, the Share Sheet and the App Store rating prompt are provided by Apple and covered by Apple’s privacy policy.</li>
-        <li><strong>Brother Print SDK:</strong> the app includes Brother’s software to find and print to Brother printers. The SDK’s privacy manifest declares no data collection and no tracking.</li>
+        <li><strong>Brother Print SDK:</strong> the iPhone and iPad app includes Brother’s software to find and print to Brother printers. The Mac app does not. The SDK’s privacy manifest declares no data collection and no tracking.</li>
         <li><strong>Your own services:</strong> your email provider, email-to-print address, email-to-fax service and any cloud storage app you open files from have their own privacy policies.</li>
       </ul>
       <p>The app does not sign in to cloud storage services or ask for their passwords.</p>
@@ -137,7 +137,7 @@ const toc = [
 
       <h2 id="retention">8. Data retention</h2>
       <ul>
-        <li>Documents stay until you delete them or delete the app. The app does not remove them on its own.</li>
+        <li>Documents stay until you delete them. The app does not remove them on its own. On iPhone and iPad, deleting the app also deletes them. On a Mac, removing the app can leave its data on the Mac, so delete the data in the app first.</li>
         <li>Print history is kept forever by default. You can choose one year, 90, 30 or 7 days, or delete it. Some entries, such as jobs still in progress, are kept until resolved.</li>
         <li>Files shared into the app that are still waiting to be imported are removed after 7 days.</li>
         <li>Copies held by printers, email providers or other services follow their own rules.</li>
@@ -146,7 +146,7 @@ const toc = [
       <h2 id="rights">9. Your choices and privacy rights</h2>
       <p>
         You can view, export and delete the app’s data on your device, including through Settings, then
-        Storage and data. You can withdraw permissions in your device’s Settings app. Depending on where
+        Storage and data. You can withdraw permissions in the Settings app on iPhone and iPad, or in System Settings on a Mac. Depending on where
         you live, you may have legal rights to access, correct or delete personal information held about
         you, or to complain to a data protection authority.
       </p>
