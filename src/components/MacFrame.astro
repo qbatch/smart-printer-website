@@ -1,0 +1,43 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  /** A capture of the whole window's content, 4:3, with room for the window buttons top left. */
+  src: ImageMetadata;
+  alt: string;
+  sizes?: string;
+}
+const { src, alt, sizes = '(max-width: 760px) 92vw, 540px' } = Astro.props;
+---
+
+<div class="mac">
+  <Image src={src} alt={alt} widths={[480, 720, 1080, 1600, 2160]} sizes={sizes} format="webp" loading="lazy" />
+  <span class="buttons" aria-hidden="true"><i></i><i></i><i></i></span>
+</div>
+
+<style>
+  .mac {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 1.6% / 2.13%;
+    background: #eef2fd;
+    box-shadow: var(--shadow-l), 0 0 0 1px rgb(20 22 43 / 0.14);
+  }
+  .mac :global(img) { width: 100%; }
+  /* The window buttons belong to macOS, so they are drawn here, in proportion to the window. */
+  .buttons { position: absolute; inset: 0; pointer-events: none; }
+  .buttons i {
+    position: absolute;
+    top: 2.08%;
+    width: 1.37%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #ff5f57;
+    transform: translate(-50%, -50%);
+    left: 1.58%;
+  }
+  .buttons i:nth-child(2) { left: 3.81%; background: #febc2e; }
+  .buttons i:nth-child(3) { left: 6.05%; background: #28c840; }
+</style>

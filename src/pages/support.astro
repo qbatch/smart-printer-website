@@ -11,16 +11,16 @@ const inApp = [
   { icon: 'check', title: 'Printer Doctor', text: 'Checks the network, finding the printer and its reported status, only when you ask. Open it from the Printers tab under Help, from Settings, or beside a print that needs troubleshooting.' },
   { icon: 'wifi', title: 'Set Up a Printer', text: 'On the Printers tab under Help: general steps for getting a printer onto Wi-Fi, then a network search.' },
   { icon: 'globe', title: 'Cloud Storage guide', text: 'From Cloud Storage on Home explains how to open files from services such as Dropbox, OneDrive or Google Drive.' },
-  { icon: 'lock', title: 'Privacy notices', text: 'Settings, then Privacy and legal notices, says what each printing method does with your files.' },
+  { icon: 'lock', title: 'Privacy Policy', text: 'In Settings, under Privacy & Legal. It opens the policy on this website, which explains what each printing method does with your files.' },
 ] as const;
 
 const troubleshooting = [
   {
     q: 'The app cannot find my printer',
     a: [
-      'Check that the printer is on and connected to the same Wi-Fi network as your device, not a guest network.',
-      'On your device, open the Settings app, then Privacy & Security, then Local Network, and make sure Outfold is switched on.',
-      'In Outfold, open Printers and tap Search the Network. If you know the printer’s address, use Add by Address instead.',
+      'Check that the printer is on and connected to the same network as your device, not a guest network.',
+      'Make sure Outfold is allowed to use the local network. On iPhone or iPad, open the Settings app, then Privacy & Security, then Local Network. On a Mac, open System Settings, then Privacy & Security, then Local Network.',
+      'In Outfold, open Printers and choose Search the Network. If you know the printer’s address, use Add by Address instead.',
       'Printer Doctor can run these checks and show which one fails.',
     ],
   },
@@ -32,9 +32,9 @@ const troubleshooting = [
     ],
   },
   {
-    q: 'The Print button on the review is greyed out',
+    q: 'The Print button is greyed out, or a review opened instead of the print screen',
     a: [
-      'Something needs your attention first. A warning has to be confirmed, and a blocking problem has to be fixed. The message beside the button says which, and Show takes you to it.',
+      'Something needs your attention first, such as a page setup that cannot be prepared. The message on screen says what it is. On the AirPrint review, a warning may also need to be confirmed.',
     ],
   },
   {
@@ -44,43 +44,71 @@ const troubleshooting = [
     ],
   },
   {
+    q: 'My Mac printed on both sides',
+    a: [
+      'The macOS print dialog does not take the one-sided or two-sided choice from Outfold, and may open with two-sided printing on. Check Double-sided in the dialog before you print.',
+    ],
+  },
+  {
     q: 'A file will not import',
     a: [
-      'Outfold reads PDF, JPEG, PNG, HEIC, TIFF, BMP and plain text files. Export Office documents or web pages as PDF first.',
+      'Outfold reads PDF, JPEG, PNG, HEIC, TIFF, BMP, GIF, WebP and plain text, and turns RTF, HTML, Word (.docx) and Excel (.xlsx) files into PDFs. Of an animated GIF or WebP, only the first frame is used.',
+      'PowerPoint files, older Office files (such as .doc and .xls), password-protected Office files and ZIP archives are not supported. Export the document as a PDF in the app that made it, then import the PDF.',
       'A file also cannot be larger than 100 MB, longer than 250 pages or, for a picture, over 50 megapixels. The message on screen says which limit applies.',
       'If the file is stored in the cloud, connect to the internet so it can be downloaded.',
     ],
   },
   {
+    q: 'My Word, Excel, RTF or HTML file looks different',
+    a: [
+      'These files are converted to a PDF on your device when you import them, and the layout can differ from the app that made them. Check the preview before you print. If it matters, export a PDF from the original app and import that.',
+      'Web pages are converted without JavaScript and without loading anything from the internet.',
+    ],
+  },
+  {
     q: 'I cannot print a text file',
-    a: ['Open it and choose Edit Text, then Save as PDF. The new PDF can be printed and your text file is left as it was.'],
+    a: [
+      'Text files print like any other document. They need to be UTF-8, UTF-16 with a byte order mark, or marked with their encoding, and text over 200,000 characters cannot be printed. The message on screen says what is wrong.',
+    ],
   },
   {
     q: 'Scanning does not start',
-    a: ['Scanning needs the camera. Open the Settings app, find Outfold and allow Camera access, then try again.'],
+    a: [
+      'Scanning is available on iPhone and iPad and needs the camera. Open the Settings app, find Outfold and allow Camera access, then try again.',
+      'The Mac app has no Scan Document option. Import a PDF or picture of the page instead.',
+    ],
   },
   {
     q: 'Nothing is sent to my Brother printer',
-    a: ['Outfold reads the label size from the printer first. If the printer does not report one, nothing is sent. Check that a roll or cassette is loaded and the printer is ready.'],
+    a: [
+      'Brother printing works over Wi-Fi, from an iPhone or iPad. It is not available over Bluetooth or in the Mac app.',
+      'Outfold reads the label size from the printer first. If the printer does not report one, nothing is sent. Check that a roll or cassette is loaded and the printer is ready.',
+    ],
   },
   {
-    q: 'A Bluetooth printer is not listed',
-    a: ['Check that Bluetooth is on, the printer is on and nearby, and Outfold is allowed to use Bluetooth in the Settings app. Not every Bluetooth printer is supported.'],
+    q: 'My Bluetooth printer is not listed',
+    a: ['Outfold 1.0.0 does not support any retail Bluetooth printer models yet. If your printer also has AirPrint or a network connection, use that.'],
   },
 ];
 
 const documents = [
   {
     q: 'Which files can I add?',
-    a: ['PDF, JPEG, PNG, HEIC, TIFF, BMP and plain text, from Files or your photo library. You can also share a PDF, JPEG, PNG, HEIC or text file to Outfold from another app: tap Add, then open Outfold.'],
+    a: [
+      'PDF, JPEG, PNG, HEIC, TIFF, BMP, GIF, WebP and plain text. RTF, HTML, Word (.docx) and Excel (.xlsx) files are converted to PDF when you import them.',
+      'You can also share a PDF, JPEG, PNG, HEIC or text file to Outfold from another app: choose Outfold, add the file, then open Outfold.',
+    ],
   },
   {
     q: 'Does editing change my original file?',
-    a: ['No. Outfold works on its own copy. Saving replaces that copy only, never the file in Files or Photos.'],
+    a: ['No. Outfold works on its own copy. Saving replaces that copy only, never the file in Files, Finder or Photos.'],
   },
   {
-    q: 'How do I get a PDF out of the app?',
-    a: ['Open the document, tap the three-dot menu and choose Download as PDF, or use the Share button to share the stored file.'],
+    q: 'How do I get a file out of the app?',
+    a: [
+      'Open the document, open the three-dot menu and choose Download to save a copy where you like, or Share to send it to another app. You get the stored file: a PDF stays a PDF, a photo stays a photo and a text file stays a text file.',
+      'A password-protected PDF with unsaved changes also offers Download as PDF, because that is the only way to keep those changes.',
+    ],
   },
   {
     q: 'Can I print a password-protected PDF?',
@@ -88,14 +116,14 @@ const documents = [
   },
   {
     q: 'Can I search the text of a scan?',
-    a: ['A new scan gets hidden searchable text, read on your device. If a page cannot be read, it is saved without that text and you are told.'],
+    a: ['A new scan made on an iPhone or iPad gets hidden searchable text, read on the device. If a page cannot be read, it is saved without that text and you are told.'],
   },
 ];
 
 const printing = [
   {
     q: 'Do I need an AirPrint printer?',
-    a: ['No. AirPrint is one option. Outfold also offers direct IPP and IPPS, Brother label printers, Raw 9100, LPD, Bluetooth LE, and sending by email or fax through Apple Mail. What works depends on your printer.'],
+    a: ['No. AirPrint is one option. Outfold also offers direct IPP and IPPS, Raw 9100, LPD, sending by email or fax through Apple Mail and, on iPhone and iPad, Brother label printers over Wi-Fi. What works depends on your printer.'],
   },
   {
     q: 'Does Outfold set up my printer’s Wi-Fi?',
@@ -103,7 +131,10 @@ const printing = [
   },
   {
     q: 'Can I print several documents at once?',
-    a: ['Yes, with Batch Print: one queue to one printer, one job per item. Email, fax, Raw 9100, LPD, Bluetooth and Brother printing are not available in batches.'],
+    a: [
+      'Yes, with Batch Print: one queue to one printer. With AirPrint, the documents are joined and sent as one job, so they need the same colour and two-sided settings and cannot include a password-protected PDF. A direct IPP or IPPS printer gets one job per document.',
+      'Email, fax, Raw 9100, LPD and Brother printing are not available in batches.',
+    ],
   },
   {
     q: 'How does faxing work?',
@@ -111,14 +142,35 @@ const printing = [
   },
   {
     q: 'Why is there no “completed” status for my AirPrint job?',
-    a: ['Apple’s print screen does not tell the app whether a page was printed, so Outfold does not claim it was. Raw 9100, LPD and Bluetooth printers report no job status either.'],
+    a: ['Apple’s print screen does not tell the app whether a page was printed, so Outfold does not claim it was. Raw 9100 and LPD printers report no job status either.'],
+  },
+];
+
+const mac = [
+  {
+    q: 'Which Macs can run Outfold?',
+    a: ['The Mac app needs macOS 14 or later.'],
+  },
+  {
+    q: 'What is different on a Mac?',
+    a: [
+      'Scan Document and Brother label printers are not available. The tabs are in a sidebar, and notes, collages, labels, barcodes and Batch Print open across the whole window. Outfold uses one window.',
+      'App lock uses Touch ID or your Mac password. In the macOS print dialog, check Double-sided before you print: it does not take that choice from Outfold.',
+    ],
+  },
+  {
+    q: 'Are there keyboard shortcuts?',
+    a: ['Yes: ⌘N for a new note, ⌘O to import a file, ⌘1 for Home, ⌘2 for Printers, ⌘3 for History and ⌘, for Settings. They do nothing while the app is locked or another screen is open over the window.'],
   },
 ];
 
 const data = [
   {
     q: 'Where are my documents kept?',
-    a: ['On your device. They are not included in iCloud backup, and deleting the app deletes them. Use Share to keep a copy of anything important.'],
+    a: [
+      'On your device, in Outfold’s own storage. They are excluded from iCloud backup on iPhone and iPad and from Time Machine backups on a Mac, so use Download or Share to keep a copy of anything important.',
+      'On iPhone and iPad, deleting the app deletes them. On a Mac, moving the app to the Bin can leave its data behind: delete your data in Outfold first if you want it gone.',
+    ],
   },
   {
     q: 'How do I delete my data?',
@@ -126,7 +178,7 @@ const data = [
   },
   {
     q: 'Can I lock the app?',
-    a: ['Yes. Turn on App lock in Settings. It uses your device’s Face ID, Touch ID or passcode, so a device passcode is required. It covers the screen; it is not extra encryption of your files.'],
+    a: ['Yes. Turn on App lock in Settings. It uses Face ID, Touch ID or your passcode on iPhone and iPad, and Touch ID or your password on a Mac, so a passcode or password must be set. It covers the screen; it is not extra encryption of your files.'],
   },
   {
     q: 'Can I change the language?',
@@ -139,12 +191,13 @@ const sections = [
   { id: 'in-app', label: 'Help in the app' },
   { id: 'troubleshooting', label: 'Troubleshooting' },
   { id: 'faq', label: 'Questions' },
+  { id: 'mac', label: 'On a Mac' },
 ];
 ---
 
 <MainLayout
   title="Support and FAQ | Outfold"
-  description="Help for Outfold: getting started, finding and setting up printers, troubleshooting prints and imports, and answers to common questions."
+  description="Help for Outfold on iPhone, iPad and Mac: getting started, finding and setting up printers, troubleshooting prints and imports, and answers to common questions."
   path="support"
 >
   <PageHeader title="How can we help?">
@@ -158,15 +211,15 @@ const sections = [
   <section class="wrap block" id="start" aria-labelledby="start-title">
     <SectionHeading id="start-title" title="Getting started" />
     <ol class="guide">
-      <li><h3>Add something to print</h3><p>On Home, import from Files, import a photo or scan a page. To try the app first, tap <strong>Open Sample PDF</strong>.</p></li>
-      <li><h3>Check and adjust</h3><p>Open the document to see its preview. For changes, tap the three-dot menu and choose <strong>Edit</strong>, then <strong>Save</strong>.</p></li>
-      <li><h3>Print</h3><p>Tap <strong>Print</strong>, pick AirPrint or a saved printer, review the settings and warnings, and continue.</p></li>
+      <li><h3>Add something to print</h3><p>On Home, import a file or a photo, or scan a page with an iPhone or iPad. To try the app first, choose <strong>Open Sample PDF</strong>.</p></li>
+      <li><h3>Check and adjust</h3><p>Open the document to see its preview. For changes, open the three-dot menu, choose <strong>Edit</strong> and finish with <strong>Save</strong>.</p></li>
+      <li><h3>Print</h3><p>Choose <strong>Print</strong>, then AirPrint or a saved printer. Check the settings on the print screen that opens and confirm there.</p></li>
     </ol>
     <h3>Helpful tips</h3>
     <ul class="tips">
       <li>The sample page has a 5-inch line: measure it on paper to check that the page printed at 100% scale.</li>
-      <li>Pinch any preview to zoom from 100% to 400%.</li>
-      <li>Save a preset for the copies, colour and two-sided settings you repeat.</li>
+      <li>On iPhone and iPad, pinch a preview to zoom in up to 400%.</li>
+      <li>For a saved printer, keep the copies, colour and two-sided settings you repeat as a preset.</li>
       <li>Make a short test print before a large batch or a sheet of labels.</li>
     </ul>
   </section>
@@ -195,6 +248,11 @@ const sections = [
     <FAQ items={printing} />
     <h3 class="group">Privacy and data</h3>
     <FAQ items={data} />
+  </section>
+
+  <section class="wrap block narrow" id="mac" aria-labelledby="mac-title">
+    <SectionHeading id="mac-title" title="Outfold on a Mac" />
+    <FAQ items={mac} />
   </section>
 
   <CTA title="Your data, explained" primary={{ label: 'See what the app does', url: href('#features') }}>

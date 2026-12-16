@@ -13,7 +13,7 @@ const card = Buffer.from(`<svg width="1200" height="630" xmlns="http://www.w3.or
   <g font-family="SF Pro Rounded, Helvetica, Arial, sans-serif" fill="#14162b">
     <text x="440" y="290" font-size="92" font-weight="700" fill="#4651cf">Outfold</text>
     <text x="444" y="362" font-size="36">See the page before you print it.</text>
-    <text x="444" y="414" font-size="28" fill="#555a75">For iPhone and iPad</text>
+    <text x="444" y="414" font-size="28" fill="#555a75">For iPhone, iPad and Mac</text>
   </g>
   <rect x="444" y="450" width="26" height="26" rx="7" fill="#0099e5"/>
   <rect x="478" y="450" width="26" height="26" rx="7" fill="#e6007e"/>
